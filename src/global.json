@@ -3,6 +3,6 @@
 		"allowPrerelease": false
 	},
 	"msbuild-sdks": {
-		"Uno.Sdk": "5.6.0-dev.264"
+		"Uno.Sdk": "7.2.0-dev.6"
 	}
 }

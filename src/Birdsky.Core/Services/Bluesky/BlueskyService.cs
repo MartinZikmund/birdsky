@@ -24,7 +24,7 @@ public class BlueskyService : IBlueskyService
 		var credentials = _credentialsService.RetrieveCredentials();
 		if (credentials.handle is not null && credentials.appPassword is not null)
 		{
-			_session = await _client.AuthenticateWithPasswordAsync(credentials.handle, credentials.appPassword);
+			(_session, _) = await _client.AuthenticateWithPasswordResultAsync(credentials.handle, credentials.appPassword);
 			return _session is not null;
 		}
 		return false;
@@ -32,7 +32,7 @@ public class BlueskyService : IBlueskyService
 
 	public async Task<bool> LoginAsync(string handle, string appPassword)
 	{
-		_session = await _client.AuthenticateWithPasswordAsync(handle, appPassword);
+		(_session, _) = await _client.AuthenticateWithPasswordResultAsync(handle, appPassword);
 		if (_session is not null)
 		{
 			_credentialsService.SaveCredentials(handle, appPassword);
