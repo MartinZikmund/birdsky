@@ -26,6 +26,11 @@ public partial class App : Application
 
     protected override void OnLaunched(LaunchActivatedEventArgs args)
     {
+#if __IOS__
+        // Uno 7 keeps settings in a new store on iOS. Move the old ones before anything reads them.
+        Uno.Storage.ApplicationDataMigrator.MigrateSettings();
+#endif
+
         var builder = this.CreateBuilder(args)
             .Configure(host => host
 #if DEBUG

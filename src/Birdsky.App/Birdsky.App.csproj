@@ -1,6 +1,6 @@
 ﻿<Project Sdk="Uno.Sdk">
     <PropertyGroup>
-        <TargetFrameworks>net9.0-android;net9.0-ios;net9.0-maccatalyst;net9.0-windows10.0.26100;net9.0-browserwasm;net9.0-desktop</TargetFrameworks>
+        <TargetFrameworks>net11.0-android;net11.0-ios;net11.0-windows10.0.26100;net11.0-browserwasm;net11.0-desktop</TargetFrameworks>
 
         <OutputType>Exe</OutputType>
         <UnoSingleProject>true</UnoSingleProject>
@@ -29,12 +29,21 @@
     </PropertyGroup>
 
     <ItemGroup>
-        <PackageReference Include="CommunityToolkit.WinUI.Controls.SettingsControls" />
-        <PackageReference Include="CommunityToolkit.WinUI.Converters" />
-        <PackageReference Include="CommunityToolkit.WinUI.Helpers" />
         <PackageReference Include="LiteDB" />
         <PackageReference Include="MZikmund.Toolkit.WinUI" />
         <PackageReference Include="Plugin.InAppBilling" />
+    </ItemGroup>
+
+    <!-- Toolkit 9 ships separate packages for Windows App SDK and for Uno -->
+    <ItemGroup Condition="'$(IsWinAppSdk)' == 'true'">
+        <PackageReference Include="CommunityToolkit.WinUI.Controls.SettingsControls" />
+        <PackageReference Include="CommunityToolkit.WinUI.Converters" />
+        <PackageReference Include="CommunityToolkit.WinUI.Helpers" />
+    </ItemGroup>
+    <ItemGroup Condition="'$(IsWinAppSdk)' != 'true'">
+        <PackageReference Include="CommunityToolkit.Uno.Controls.SettingsControls" />
+        <PackageReference Include="CommunityToolkit.Uno.Converters" />
+        <PackageReference Include="CommunityToolkit.Uno.Helpers" />
     </ItemGroup>
 
     <ItemGroup>
